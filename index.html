@@ -4,188 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora de IPVA 2026</title>
-    <!-- Estilos (CSS) para a calculadora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Estilo do container principal da calculadora */
-        .ipva-calculator-container {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f9fafb;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 24px;
-            max-width: 450px;
-            margin: 30px auto;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        /* Estilo para usar a fonte Inter do Google Fonts */
+        body {
+            font-family: 'Inter', sans-serif;
         }
-        /* Estilo do título */
-        .ipva-calculator-container h3 {
-            margin-top: 0;
-            margin-bottom: 8px;
-            font-size: 20px;
-            color: #111827;
-            text-align: center;
+        /* Remove as setas de incremento/decremento dos campos numéricos */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
-        /* Estilo do parágrafo de aviso */
-        .ipva-calculator-container .disclaimer {
-            font-size: 13px;
-            color: #6b7280;
-            text-align: center;
-            margin-bottom: 20px;
-            border-left: 3px solid #f59e0b;
-            padding-left: 10px;
-            background-color: #fffbeb;
-        }
-        /* Agrupamento do label e input */
-        .form-group {
-            margin-bottom: 16px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 500;
-            color: #374151;
-            font-size: 14px;
-        }
-        /* Wrapper para o ícone de R$ e o campo de input */
-        .input-wrapper {
-            display: flex;
-            align-items: center;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            background-color: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .input-wrapper:focus-within {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
-        }
-        .input-wrapper span {
-            padding-left: 12px;
-            font-weight: 600;
-            color: #4b5563;
-        }
-        /* Estilo do campo de preenchimento */
-        .ipva-calculator-container input[type="text"] {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            outline: none;
-            font-size: 16px;
-            background-color: transparent;
-            color: #111827;
-        }
-        /* Estilo do botão de calcular */
-        .ipva-calculator-container button {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .ipva-calculator-container button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.15);
-        }
-        /* Estilo da área de resultado */
-        #resultadoIPVA {
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: 600;
-            text-align: center;
-            display: none; /* O resultado começa oculto */
-            transition: all 0.3s ease-in-out;
-        }
-        /* Estilo para resultado de sucesso */
-        .success {
-            background-color: #ecfdf5;
-            border-left: 5px solid #22c55e;
-            color: #15803d;
-        }
-        /* Estilo para resultado de erro */
-        .error {
-            background-color: #fff1f2;
-            border-left: 5px solid #ef4444;
-            color: #b91c1c;
+        input[type=number] {
+            -moz-appearance: textfield;
         }
     </style>
 </head>
-<body>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
 
-    <!-- Início da Ferramenta de Cálculo de IPVA -->
-    <div class="ipva-calculator-container">
-        <h3>Estimativa do IPVA 2026</h3>
-        <p class="disclaimer">
-            <strong>Atenção:</strong> Este é um cálculo de estimativa e não possui valor oficial.
-        </p>
+    <div id="calculadora-ipva" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-md mx-4">
+        
+        <h3 class="text-xl sm:text-2xl font-bold text-gray-800 text-center mb-6">Simulador de IPVA 2026</h3>
 
-        <div class="form-group">
-            <label for="ipva2025">Valor do seu IPVA em 2025</label>
-            <div class="input-wrapper">
-                <span>R$</span>
-                <input type="text" id="ipva2025" placeholder="1.500,00" oninput="formatarMoeda(this)">
+        <!-- Campo para Valor do Veículo -->
+        <div class="mb-5">
+            <label for="valorVeiculo" class="block text-sm font-medium text-gray-700 mb-2">Valor do Veículo</label>
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">R$</span>
+                <input type="number" id="valorVeiculo" placeholder="50.000,00" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
             </div>
         </div>
 
-        <button onclick="calcularIPVA2026()">Calcular Valor Estimado</button>
+        <div class="relative flex items-center my-6">
+            <div class="flex-grow border-t border-gray-200"></div>
+            <span class="flex-shrink mx-4 text-xs font-medium text-gray-400 uppercase">OU</span>
+            <div class="flex-grow border-t border-gray-200"></div>
+        </div>
+        
+        <!-- Campo para Valor do IPVA 2025 -->
+        <div class="mb-6">
+            <label for="ipva2025" class="block text-sm font-medium text-gray-700 mb-2">Quanto você pagou no IPVA 2025?</label>
+             <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">R$</span>
+                <input type="number" id="ipva2025" placeholder="1.750,00" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            </div>
+        </div>
 
-        <div id="resultadoIPVA"></div>
+        <!-- Botão de Cálculo -->
+        <button onclick="calcularIPVA()" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 transform hover:scale-105">
+            Calcular Estimativa
+        </button>
+
+        <!-- Área de Resultados -->
+        <div id="area-resultado" class="mt-6">
+            <!-- Os resultados do cálculo serão inseridos aqui pelo JavaScript -->
+        </div>
     </div>
 
-    <!-- Lógica do cálculo (JavaScript) -->
     <script>
-        // Função para formatar o valor no campo de input como moeda brasileira enquanto o usuário digita
-        function formatarMoeda(input) {
-            let valor = input.value.replace(/\D/g, ''); // Remove tudo que não é dígito
-            if (valor === "") {
-                input.value = "";
-                return;
-            }
-            // Converte para número, divide por 100 para ter as casas decimais e formata para o padrão pt-BR
-            valor = (parseFloat(valor) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            input.value = valor;
+        // Função para formatar um número como moeda brasileira (BRL)
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', { 
+                style: 'currency', 
+                currency: 'BRL' 
+            }).format(valor);
         }
 
-        // Função principal que realiza o cálculo do IPVA
-        function calcularIPVA2026() {
-            // 1. Pega o valor do input e o elemento de resultado
-            const valor2025Input = document.getElementById('ipva2025').value;
-            const resultadoDiv = document.getElementById('resultadoIPVA');
+        // Função principal para calcular o IPVA
+        function calcularIPVA() {
+            const valorVeiculoInput = document.getElementById('valorVeiculo');
+            const ipva2025Input = document.getElementById('ipva2025');
+            
+            const valorVeiculo = parseFloat(valorVeiculoInput.value);
+            const ipva2025 = parseFloat(ipva2025Input.value);
 
-            // 2. Limpa formatação para converter o valor para um número (ex: "1.500,00" -> 1500.00)
-            const valorNumerico = parseFloat(valor2025Input.replace(/\./g, '').replace(',', '.'));
+            const areaResultado = document.getElementById('area-resultado');
+            areaResultado.innerHTML = ''; // Limpa os resultados anteriores a cada novo cálculo
 
-            // 3. Valida se o valor inserido é válido
-            if (isNaN(valorNumerico) || valorNumerico <= 0) {
-                resultadoDiv.innerHTML = 'Por favor, insira um valor válido.';
-                resultadoDiv.className = 'error'; // Aplica o estilo de erro
-                resultadoDiv.style.display = 'block'; // Mostra o resultado
-                return;
+            // Verifica se o campo "Valor do Veículo" foi preenchido e é um número válido
+            if (!isNaN(valorVeiculo) && valorVeiculo > 0) {
+                const aliquota35 = valorVeiculo * 0.035;
+                const aliquota19 = valorVeiculo * 0.019;
+
+                areaResultado.innerHTML = `
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg mb-3">
+                        <p class="text-sm text-gray-600">Com Alíquota de 3,5%:</p>
+                        <p class="text-lg font-bold text-gray-800">${formatarMoeda(aliquota35)}</p>
+                    </div>
+                    <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-r-lg">
+                        <p class="text-sm text-gray-600">Com Alíquota de 1,9%:</p>
+                        <p class="text-lg font-bold text-gray-800">${formatarMoeda(aliquota19)}</p>
+                    </div>
+                `;
+                ipva2025Input.value = ''; // Limpa o outro campo para evitar confusão
+            } 
+            // Se não, verifica se o campo "IPVA 2025" foi preenchido
+            else if (!isNaN(ipva2025) && ipva2025 > 0) {
+                const resultado2026 = ipva2025 * 0.542857;
+
+                areaResultado.innerHTML = `
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4 rounded-r-lg">
+                        <p class="text-sm text-gray-600">Estimativa para o IPVA 2026 com base no valor de 2025:</p>
+                        <p class="text-lg font-bold text-gray-800">${formatarMoeda(resultado2026)}</p>
+                    </div>
+                `;
+                valorVeiculoInput.value = ''; // Limpa o outro campo
+            } 
+            // Caso nenhum campo seja preenchido corretamente
+            else {
+                areaResultado.innerHTML = `
+                    <div class="bg-red-50 border border-red-200 text-sm text-red-700 px-4 py-3 rounded-lg text-center" role="alert">
+                        Por favor, preencha um dos campos com um valor válido para calcular.
+                    </div>
+                `;
             }
-
-            // 4. Define o fator de multiplicação (54,2857%)
-            const fatorMultiplicacao = 0.542857;
-
-            // 5. Realiza o cálculo
-            const valor2026 = valorNumerico * fatorMultiplicacao;
-
-            // 6. Formata o resultado final como moeda brasileira (R$)
-            const valorFormatado = valor2026.toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-            });
-
-            // 7. Exibe o resultado na tela com o estilo de sucesso
-            resultadoDiv.innerHTML = `Valor estimado para 2026: <strong>${valorFormatado}</strong>`;
-            resultadoDiv.className = 'success'; // Aplica o estilo de sucesso
-            resultadoDiv.style.display = 'block'; // Mostra o resultado
         }
     </script>
+
 </body>
 </html>
